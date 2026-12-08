@@ -11,6 +11,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -200,9 +201,7 @@ private fun BuildEngineApp(store: ProjectStore) {
                         }
                         Spacer(Modifier.height(9.dp))
                         Surface(color = Color(0xFF10111B), shape = RoundedCornerShape(13.dp), modifier = Modifier.weight(1f).fillMaxWidth()) {
-                            androidx.compose.foundation.verticalScroll(rememberScrollState()).let { scroll ->
-                                Text(logText, Modifier.fillMaxSize().padding(12.dp).then(scroll), color = Color(0xFFD8D4EA), fontSize = 10.sp, fontFamily = FontFamily.Monospace)
-                            }
+                            Text(logText, Modifier.fillMaxSize().padding(12.dp).verticalScroll(rememberScrollState()), color = Color(0xFFD8D4EA), fontSize = 10.sp, fontFamily = FontFamily.Monospace)
                         }
                         Spacer(Modifier.height(8.dp))
                         Button(
