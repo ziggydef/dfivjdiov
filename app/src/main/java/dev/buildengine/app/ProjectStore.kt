@@ -45,7 +45,7 @@ class ProjectStore(private val context: Context) {
                     entries++
                     require(entries <= 20000) { "Archive has too many entries" }
                     val normalized = entry.name.replace('\\\\', '/')
-                    require(!normalized.startsWith("/") && !normalized.split('/').any { it == ".." || it.isBlank() }) {
+                    require(!normalized.startsWith("/") && !normalized.split('/').any { it == ".." || it == "." }) {
                         "Unsafe ZIP path: ${entry.name}"
                     }
                     val parts = normalized.split('/').filter { it.isNotEmpty() }
