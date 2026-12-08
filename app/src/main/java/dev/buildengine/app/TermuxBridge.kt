@@ -21,11 +21,11 @@ object TermuxBridge {
     fun setup(context: Context, workspacePath: String) {
         val script = """
             set -o pipefail
-            mkdir -p "$HOME/tmp" "$HOME/.gradle"
+            mkdir -p "${'$'}HOME/tmp" "${'$'}HOME/.gradle"
             pkg update -y
             pkg install -y openjdk-17 gradle android-sdk aapt2 apksigner zipalign unzip git
-            printf '%s\\n' 'org.gradle.jvmargs=-Xmx1536m -XX:MaxMetaspaceSize=512m -Dfile.encoding=UTF-8' 'org.gradle.daemon=false' "android.aapt2FromMavenOverride=$PREFIX/bin/aapt2" >> "$HOME/.gradle/gradle.properties"
-            printf 'JAVA_HOME=%s\\nANDROID_HOME=%s\\n' "$PREFIX/lib/jvm/java-17-openjdk" "$PREFIX/opt/android-sdk" > "$workspacePath/.build-engine-runtime.txt"
+            printf '%s\\n' 'org.gradle.jvmargs=-Xmx1536m -XX:MaxMetaspaceSize=512m -Dfile.encoding=UTF-8' 'org.gradle.daemon=false' "android.aapt2FromMavenOverride=${'$'}PREFIX/bin/aapt2" >> "${'$'}HOME/.gradle/gradle.properties"
+            printf 'JAVA_HOME=%s\\nANDROID_HOME=%s\\n' "${'$'}PREFIX/lib/jvm/java-17-openjdk" "${'$'}PREFIX/opt/android-sdk" > "$workspacePath/.build-engine-runtime.txt"
             java -version
             gradle --version
         """.trimIndent()
@@ -42,16 +42,16 @@ object TermuxBridge {
             if [ -f ./gradlew ]; then
               chmod +x ./gradlew 2>/dev/null || true
               bash ./gradlew --no-daemon --stacktrace $variant >> .build-engine.log 2>&1
-              code=$?
+              code=${'$'}?
             elif command -v gradle >/dev/null 2>&1; then
               gradle --no-daemon --stacktrace $variant >> .build-engine.log 2>&1
-              code=$?
+              code=${'$'}?
             else
               echo "Gradle is not installed. Open Runtime and install the local toolchain." >> .build-engine.log
               code=127
             fi
-            echo $code > .build-engine.exit
-            exit $code
+            echo ${'$'}code > .build-engine.exit
+            exit ${'$'}code
         """.trimIndent()
         run(context, script, projectPath)
     }
